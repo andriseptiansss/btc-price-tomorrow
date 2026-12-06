@@ -23,7 +23,24 @@ TEXT = (
 )
 
 
+# The bounty scores one short text: one price plus one reason.
+# Fail loudly instead of submitting an empty or over-long entry.
+MIN_TEXT_LENGTH = 1
+MAX_TEXT_LENGTH = 280
+
+
+def validate_text(text: str) -> str:
+    """Return text unchanged, or raise if it cannot be scored."""
+    if not MIN_TEXT_LENGTH <= len(text) <= MAX_TEXT_LENGTH:
+        raise ValueError(
+            f"entry text must be {MIN_TEXT_LENGTH}-{MAX_TEXT_LENGTH} "
+            f"characters, got {len(text)}"
+        )
+    return text
+
+
 def main() -> None:
+    validate_text(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
